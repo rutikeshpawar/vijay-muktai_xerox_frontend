@@ -1,0 +1,18 @@
+# Render Blueprint - deploy backend from 'server' folder
+# Connect this repo in Render; backend will use server/ as root.
+services:
+  - type: web
+    name: muktai-xerox-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
